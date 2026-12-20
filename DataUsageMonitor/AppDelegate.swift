@@ -72,7 +72,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     
     func startFetching() {
         self.fetchInfo()
-        self.fetchTimer = Timer.scheduledTimer(timeInterval: 60, target: self, selector: #selector(fetchInfo), userInfo: nil, repeats: true)
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4.0) {
+            self.fetchInfo()
+            self.fetchTimer = Timer.scheduledTimer(timeInterval: 60, target: self, selector: #selector(self.fetchInfo), userInfo: nil, repeats: true)
+        }
     }
     
     func stopFetching() {
